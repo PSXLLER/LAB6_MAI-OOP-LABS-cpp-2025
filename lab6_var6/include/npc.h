@@ -1,0 +1,37 @@
+#pragma once
+#include <string>
+#include <cmath>
+
+enum class NpcType { Bear = 0, Elf = 1, Robber = 2 };
+
+class Npc 
+{
+public:
+    Npc(std::string name, double x, double y)
+        : name_(name), x_(x), y_(y) {}
+
+    virtual ~Npc() = default;
+
+    virtual NpcType type() const = 0;
+    virtual std::string type_name() const = 0;
+
+    const std::string& name() const { return name_; }
+    double x() const { return x_; }
+    double y() const { return y_; }
+
+    double distance_to(const Npc& other) const 
+    {
+        double dx = x_ - other.x();
+        double dy = y_ - other.y();
+        return std::sqrt(dx*dx + dy*dy);
+    }
+
+    virtual int accept(const Npc& other) const = 0; 
+    virtual int visit(const class Bear&) const = 0;
+    virtual int visit(const class Elf&) const = 0;
+    virtual int visit(const class Robber&) const = 0;
+
+protected:
+    std::string name_;
+    double x_, y_;
+};
