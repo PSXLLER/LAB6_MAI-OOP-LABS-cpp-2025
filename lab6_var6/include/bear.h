@@ -9,9 +9,12 @@ public:
     NpcType type() const override { return NpcType::Bear; }
     std::string type_name() const override { return "Bear"; }
 
-    int accept(const Npc& other) const override { return other.visit(*this); }
+    FightResult accept(const Npc& other) const override 
+    {
+        return other.visit(*this);
+    }
 
-    int visit(const Bear&) const override { return 0; }
-    int visit(const Elf&) const override { return 2; }    
-    int visit(const Robber&) const override { return 0; }
+    FightResult visit(const Bear&) const override { return FightResult::None; }
+    FightResult visit(const Elf&)  const override { return FightResult::SecondKillsFirst; }
+    FightResult visit(const Robber&) const override { return FightResult::None; }
 };

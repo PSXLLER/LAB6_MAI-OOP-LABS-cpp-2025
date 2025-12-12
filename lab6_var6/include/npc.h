@@ -1,6 +1,11 @@
 #pragma once
 #include <string>
 #include <cmath>
+#include "fight_result.h"
+
+class Bear;
+class Elf;
+class Robber;
 
 enum class NpcType { Bear = 0, Elf = 1, Robber = 2 };
 
@@ -8,7 +13,7 @@ class Npc
 {
 public:
     Npc(std::string name, double x, double y)
-        : name_(name), x_(x), y_(y) {}
+        : name_(std::move(name)), x_(x), y_(y) {}
 
     virtual ~Npc() = default;
 
@@ -21,15 +26,16 @@ public:
 
     double distance_to(const Npc& other) const 
     {
-        double dx = x_ - other.x();
-        double dy = y_ - other.y();
-        return std::sqrt(dx*dx + dy*dy);
+        double dx = x_ - other.x_;
+        double dy = y_ - other.y_;
+        return std::sqrt(dx * dx + dy * dy);
     }
 
-    virtual int accept(const Npc& other) const = 0; 
-    virtual int visit(const class Bear&) const = 0;
-    virtual int visit(const class Elf&) const = 0;
-    virtual int visit(const class Robber&) const = 0;
+    
+    virtual FightResult accept(const Npc& other) const = 0;
+    virtual FightResult visit(const Bear&) const = 0;
+    virtual FightResult visit(const Elf&) const = 0;
+    virtual FightResult visit(const Robber&) const = 0;
 
 protected:
     std::string name_;
